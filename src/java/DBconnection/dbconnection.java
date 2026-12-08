@@ -14,13 +14,12 @@ import java.sql.SQLException;
 public class dbconnection {
     public static Connection getConnectToflight_tic() throws SQLException, ClassNotFoundException
     {
-        Class.forName("com.mysql.jdbc.Driver");
+        Class.forName("org.postgresql.Driver");
         Connection con=null;
-        String url="jdbc:mysql://localhost:3306/";
-        String dbName="flight_tic";
-        String userName="root";
-        String password="root123";
-        con=DriverManager.getConnection(url+dbName,userName,password);
+        String url=System.getenv("DB_URL") != null ? System.getenv("DB_URL") : "jdbc:postgresql://localhost:5432/flight_tic";
+        String userName=System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "postgres";
+        String password=System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : "your_password";
+        con=DriverManager.getConnection(url,userName,password);
         return con;
     }
     
